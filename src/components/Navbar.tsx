@@ -102,7 +102,7 @@ export default function Navbar({phoneNumber}:{phoneNumber?:string}) {
             </Link>
           ))}
           <a
-            href="https://wa.me/2349000000000"
+          href={`https://wa.me/${phoneNumber}`}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-white"

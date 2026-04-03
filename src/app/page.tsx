@@ -6,34 +6,7 @@ import { ArrowRight, FlaskConical, Pill, ShoppingBasket, Heart, Activity, Shield
 import { Badge } from '@/components/ui';
 
 /* ─── Hero ─────────────────────────────────────────────────────────────── */
-function Hero() {
-    const [whatsappNumber, setWhatsappNumber] = useState<string | null>(null);
-    const [loading, setLoading] = useState(true);
-  
-    useEffect(() => {
-      const fetchStoreInfo = async () => {
-        try {
-          const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://localhost:7067';
-          const response = await fetch(`${API_URL}/api/v1/store-info`);
-          const data = await response.json();
-          
-          if (data.success && data.data?.whatsapp) {
-            // Remove '+' and any non-numeric characters
-            let number = data.data.whatsapp.replace(/[^0-9]/g, '');
-            setWhatsappNumber(number);
-            console.log('✅ WhatsApp number loaded:', number);
-          } else {
-            console.log('❌ No WhatsApp number found in API');
-          }
-        } catch (error) {
-          console.error('Failed to fetch:', error);
-        } finally {
-          setLoading(false);
-        }
-      };
-  
-      fetchStoreInfo();
-    }, []);
+function Hero({ phoneNumber }: { phoneNumber?: string }) {
   return (
     <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-white">
       {/* Green blob accent */}
@@ -71,7 +44,7 @@ function Hero() {
               Shop Pharmacy <ArrowRight className="w-4 h-4" />
             </Link>
             <a
-              href={`https://wa.me/${whatsappNumber??""}`}
+              href={`https://wa.me/${phoneNumber ?? ''}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-gray-700 bg-white border border-gray-200 hover:border-gray-300 transition-colors"
@@ -297,7 +270,7 @@ function WhyUs() {
 }
 
 /* ─── CTA Banner ─────────────────────────────────────────────────────────── */
-function CTABanner() {
+function CTABanner({ phoneNumber }: { phoneNumber?: string }) {
   return (
     <section
       className="py-16"
@@ -311,7 +284,7 @@ function CTABanner() {
           Chat directly with our pharmacists and customer service team. We respond fast.
         </p>
         <a
-          href="https://wa.me/2349000000000?text=Hello%20MiniquesCare!"
+          href={`https://wa.me/${phoneNumber}?text=${encodeURIComponent('Hello MiniquesCare!')}`}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-8 py-4 bg-white rounded-xl font-semibold transition-opacity hover:opacity-90"
@@ -329,12 +302,26 @@ function CTABanner() {
 
 /* ─── Page ────────────────────────────────────────────────────────────── */
 export default function HomePage() {
+  const [phoneNumber, setPhoneNumber] = useState<string | undefined>();
+
+  useEffect(() => {
+    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://localhost:7067';
+    fetch(`${API_URL}/api/v1/store-info`)
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.success && data.data?.whatsapp) {
+          setPhoneNumber(data.data.whatsapp.replace(/[^0-9]/g, ''));
+        }
+      })
+      .catch(console.error);
+  }, []);
+
   return (
     <>
-      <Hero />
+      <Hero phoneNumber={phoneNumber} />
       <Services />
       <WhyUs />
-      <CTABanner />
+      <CTABanner phoneNumber={phoneNumber} />
     </>
   );
 }
