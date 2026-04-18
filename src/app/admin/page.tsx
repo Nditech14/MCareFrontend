@@ -29,7 +29,7 @@ export default function AdminDashboard() {
             href={item.href}
             className="group bg-white rounded-xl border border-gray-100 p-5 hover:shadow-md transition-shadow flex items-start gap-4"
           >
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: item.color }}>
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: item.color }}>
               <item.icon className="w-5 h-5 text-white" />
             </div>
             <div className="flex-1 min-w-0">
@@ -49,19 +49,19 @@ export default function AdminDashboard() {
         </div>
         <ul className="space-y-3 text-sm text-gray-600">
           <li className="flex items-start gap-2">
-            <span className="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0 mt-0.5" style={{ background: '#25D366' }}>1</span>
+            <span className="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0 mt-0.5" style={{ background: '#25D366' }}>1</span>
             Set up your <Link href="/admin/store-info" className="font-medium underline" style={{ color: '#25D366' }}>Store Info</Link> — address, phone, hours, WhatsApp number.
           </li>
           <li className="flex items-start gap-2">
-            <span className="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0 mt-0.5" style={{ background: '#25D366' }}>2</span>
+            <span className="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0 mt-0.5" style={{ background: '#25D366' }}>2</span>
             Create <Link href="/admin/categories" className="font-medium underline" style={{ color: '#25D366' }}>Categories</Link> for Drugs, Lab Tests, and Supermarket products.
           </li>
           <li className="flex items-start gap-2">
-            <span className="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0 mt-0.5" style={{ background: '#25D366' }}>3</span>
+            <span className="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0 mt-0.5" style={{ background: '#25D366' }}>3</span>
             Start adding <Link href="/admin/drugs" className="font-medium underline" style={{ color: '#25D366' }}>Drugs</Link>, <Link href="/admin/laboratory" className="font-medium underline" style={{ color: '#25D366' }}>Lab Tests</Link>, and <Link href="/admin/supermarket" className="font-medium underline" style={{ color: '#25D366' }}>Products</Link>.
           </li>
           <li className="flex items-start gap-2">
-            <span className="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0 mt-0.5" style={{ background: '#25D366' }}>4</span>
+            <span className="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0 mt-0.5" style={{ background: '#25D366' }}>4</span>
             Publish <Link href="/admin/blogs" className="font-medium underline" style={{ color: '#25D366' }}>Blog posts</Link> to share health tips with customers.
           </li>
         </ul>
